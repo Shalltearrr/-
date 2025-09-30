@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>比特币交易可视化</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/world.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>比特币实时交易数据可视化</h1>
+        </header>
+        
+        <main>
+            <!-- 左侧区域 -->
+            <div class="left-panel">
+                <!-- 实时交易列表 -->
+                <div class="transaction-list-container">
+                    <h2>最新交易</h2>
+                    <div id="transaction-list" class="transaction-list"></div>
+                </div>
+                
+                <!-- 货币占比 -->
+                <div class="currency-ratio-container">
+                    <h2>货币占比</h2>
+                    <div id="currency-ratio" class="currency-ratio"></div>
+                </div>
+            </div>
+            
+            <!-- 中央区域 -->
+            <div class="center-panel">
+                <div class="price-display">
+                    <div class="price-box">
+                        <span class="label">比特币价格</span>
+                        <span id="btc-price" class="price-value">加载中...</span>
+                        <span id="price-change" class="price-change"></span>
+                    </div>
+                </div>
+                
+                <!-- 世界地图 -->
+                <div class="world-map-container">
+                    <div id="world-map" class="world-map"></div>
+                </div>
+            </div>
+            
+            <!-- 右侧区域 -->
+            <div class="right-panel">
+                <div class="chart-container">
+                    <div id="price-chart" class="chart"></div>
+                </div>
+                
+                <div class="chart-container">
+                    <div id="volume-chart" class="chart"></div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- 比特币图标 -->
+        <div id="btc-icon" class="btc-icon">₿</div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    line-height: 1.6;
+    overflow: hidden;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    background-color: #111;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: #f2a900;
+    text-shadow: 0 0 10px rgba(242, 169, 0, 0.3);
+}
+
+main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* 左侧面板 */
+.left-panel {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    border-right: 1px solid #333;
+}
+
+.transaction-list-container {
+    flex: 1;
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.transaction-list-container h2 {
+    margin-bottom: 10px;
+    color: #f2a900;
+    font-size: 1.2rem;
+}
+
+.transaction-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.transaction-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+    font-size: 0.9rem;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-currency {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.transaction-amount {
+    color: #2196f3;
+}
+
+.currency-ratio-container {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    height: 40%;
+}
+
+.currency-ratio-container h2 {
+    margin-bottom: 10px;
+    color: #f2a900;
+    font-size: 1.2rem;
+}
+
+.currency-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 0.9rem;
+}
+
+.currency-name {
+    color: #e0e0e0;
+}
+
+.currency-percent {
+    color: #f2a900;
+}
+
+/* 中央面板 */
+.center-panel {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.price-display {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.price-box {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+}
+
+.label {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #aaa;
+}
+
+.price-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #f2a900;
+    margin-bottom: 5px;
+}
+
+.price-change {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.price-change.positive {
+    color: #00c853;
+}
+
+.price-change.negative {
+    color: #ff5252;
+}
+
+.world-map-container {
+    flex: 1;
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.world-map {
+    height: 100%;
+    width: 100%;
+}
+
+/* 比特币图标 */
+.btc-icon {
+    position: absolute;
+    top: 20%; /* 调整到全球交易分布文字下方 */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4rem;
+    color: gold;
+    z-index: 10;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.1); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* 火箭动画 */
+.rocket {
+    position: absolute;
+    font-size: 2rem;
+    z-index: 99;
+    pointer-events: none;
+    animation: flyToCenter 1.5s forwards;
+}
+
+@keyframes flyToCenter {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty));
+        opacity: 0;
+    }
+}
+
+/* 右侧面板 */
+.right-panel {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    border-left: 1px solid #333;
+}
+
+.chart-container {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.chart-container:last-child {
+    margin-bottom: 0;
+}
+
+.chart {
+    height: 100%;
+    width: 100%;
+}
+
+.chart-container h2 {
+    margin-bottom: 10px;
+    color: #f2a900;
+    font-size: 1.2rem;
+}
+
+/* 滚动条样式 */
+.transaction-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.transaction-list::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+.transaction-list::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+}
+
+.transaction-list::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
